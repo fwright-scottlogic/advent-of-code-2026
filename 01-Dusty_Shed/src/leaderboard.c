@@ -14,9 +14,6 @@ static leaderboard judgeMostFrequent(uint16_t* counter, leaderboard most, uint16
 }
 
 static leaderboard judgeLeastFrequent(uint16_t* counter, leaderboard least, uint16_t item, uint16_t count) {
-  if (count == 0) {
-    return least;
-  }
   if (count < counter[least.first]) {
     return (leaderboard){item, least.first, least.second};
   }
