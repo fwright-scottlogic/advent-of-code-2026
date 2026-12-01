@@ -1,26 +1,26 @@
 #include "leaderboard.h"
 
 static leaderboard judgeMostFrequent(uint16_t* counter, leaderboard most, uint16_t item, uint16_t count) {
-  if (count > counter[most.first]) {
+  if (most.first == 0 || count > counter[most.first]) {
     return (leaderboard){item, most.first, most.second};
   }
-  if (count > counter[most.second]) {
+  if (most.second == 0 || count > counter[most.second]) {
     return (leaderboard){most.first, item, most.second};
   }
-  if (count > counter[most.third]) {
+  if (most.third == 0 || count > counter[most.third]) {
     return (leaderboard){most.first, most.second, item};
   }
   return most;
 }
 
 static leaderboard judgeLeastFrequent(uint16_t* counter, leaderboard least, uint16_t item, uint16_t count) {
-  if (count < counter[least.first]) {
+  if (least.first == 0 || count < counter[least.first]) {
     return (leaderboard){item, least.first, least.second};
   }
-  if (count < counter[least.second]) {
+  if (least.second == 0 || count < counter[least.second]) {
     return (leaderboard){least.first, item, least.second};
   }
-  if (count < counter[least.third]) {
+  if (least.third == 0 || count < counter[least.third]) {
     return (leaderboard){least.first, least.second, item};
   }
   return least;
@@ -28,7 +28,7 @@ static leaderboard judgeLeastFrequent(uint16_t* counter, leaderboard least, uint
 
 void outputLeaderboardResults(uint16_t* counter) {
   leaderboard most = {0, 0, 0};
-  leaderboard least = {RANGE, RANGE, RANGE};
+  leaderboard least = {0, 0, 0};
   for (int i = 0; i < RANGE; i++) {
     const uint16_t COUNT = counter[i];
     if (COUNT == 0) {continue;}

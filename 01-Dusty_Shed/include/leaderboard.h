@@ -6,10 +6,9 @@
 #include "constants.h"
 
 typedef struct leaderboard {
-  uint16_t first : 10;
-  uint16_t second : 10;
+  uint16_t first : 11;
+  uint16_t second : 11;
   uint16_t third : 10;
-  uint8_t padding : 2;
 } leaderboard;
 
 void outputLeaderboardResults(uint16_t* counter);
