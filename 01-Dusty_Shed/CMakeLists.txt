@@ -7,4 +7,3 @@ set(CMAKE_ARCHIVE_OUTPUT_DIRECTORY ${PROJECT_SOURCE_DIR}/lib)
 
 add_executable(main src/main.c src/leaderboard.c)
 target_include_directories(main PRIVATE include)
-target_compile_options(main PRIVATE "-O3" "-Wall" "-Werror" "-pedantic")
