@@ -29,7 +29,7 @@ static leaderboard judgeLeastFrequent(uint16_t* counter, leaderboard least, uint
 void outputLeaderboardResults(uint16_t* counter) {
   leaderboard most = {0, 0, 0};
   leaderboard least = {0, 0, 0};
-  for (int i = 0; i < RANGE; i++) {
+  for (int i = 100; i < RANGE; i++) {
     const uint16_t COUNT = counter[i];
     if (COUNT == 0) {continue;}
     most = judgeMostFrequent(counter, most, i, COUNT);

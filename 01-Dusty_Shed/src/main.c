@@ -5,7 +5,8 @@
 #include "leaderboard.h"
 
 void initialiseCounter(uint16_t* counter) {
-  for (int i = 0; i < RANGE; i++) {
+  counter[0] = 0;
+  for (int i = 100; i < RANGE; i++) {
     counter[i] = 0;
   }
 }
