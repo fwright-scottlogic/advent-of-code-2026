@@ -5,5 +5,6 @@ set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${PROJECT_SOURCE_DIR}/bin)
 set(CMAKE_LIBRARY_OUTPUT_DIRECTORY ${PROJECT_SOURCE_DIR}/lib)
 set(CMAKE_ARCHIVE_OUTPUT_DIRECTORY ${PROJECT_SOURCE_DIR}/lib)
 
-add_executable(main src/main.c)
+add_executable(main src/main.c src/leaderboard.c)
+target_include_directories(main PRIVATE include)
 target_compile_options(main PRIVATE "-O3" "-Wall" "-Werror" "-pedantic")

@@ -1,38 +1,8 @@
 #include <inttypes.h>
 #include <stdio.h>
-#define RANGE 1000
 
-int16_t popMostFrequent(uint16_t* counter) {
-  uint16_t maxCount = 0;
-  int16_t maxItem = -1;
-  for (int i = 0; i < RANGE; i++) {
-    const uint16_t COUNT = counter[i];
-    if (COUNT > maxCount) {
-      maxCount = COUNT;
-      maxItem = i;
-    }
-  }
-  if (maxItem > 0) {
-    counter[maxItem] = 0;
-  }
-  return maxItem;
-}
-
-int16_t popLeastFrequent(uint16_t* counter) {
-  uint16_t minCount = 1000;
-  int16_t minItem = -1;
-  for (int i = 0; i < RANGE; i++) {
-    const uint16_t COUNT = counter[i];
-    if (COUNT > 0 && COUNT < minCount) {
-      minCount = COUNT;
-      minItem = i;
-    }
-  }
-  if (minItem > 0) {
-    counter[minItem] = 0;
-  }
-  return minItem;
-}
+#include "constants.h"
+#include "leaderboard.h"
 
 void initialiseCounter(uint16_t* counter) {
   for (int i = 0; i < RANGE; i++) {
@@ -63,15 +33,6 @@ int main(void) {
   initialiseCounter(counter);
   getCountsFromInput(input, counter);  
   (void)fclose(input);
-
-  {
-    const uint32_t PRODUCT = popMostFrequent(counter) * popMostFrequent(counter) * popMostFrequent(counter);
-    fprintf(stdout, "Product of three most frequent items: %"PRIu32"\n", PRODUCT);
-  }
-  {
-    // This will output the wrong answer if one of the three least frequent items also happens to be one of the most frequent.
-    const uint32_t PRODUCT = popLeastFrequent(counter) * popLeastFrequent(counter) * popLeastFrequent(counter);
-    fprintf(stdout, "Product of three least frequent items: %"PRIu32"\n", PRODUCT);
-  }
+  outputLeaderboardResults(counter);
   return 0;
 }
