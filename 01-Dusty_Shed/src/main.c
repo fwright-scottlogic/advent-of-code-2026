@@ -56,7 +56,7 @@ int main(void) {
   }
   (void)getCountsFromInput(input, counter);  
   (void)fclose(input);
-  
+
   {
     const uint32_t PRODUCT = popMostFrequent(counter) * popMostFrequent(counter) * popMostFrequent(counter);
     fprintf(stdout, "Product of three most frequent items: %"PRIu32"\n", PRODUCT);
