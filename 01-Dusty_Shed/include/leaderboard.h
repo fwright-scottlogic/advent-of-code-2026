@@ -1,4 +1,5 @@
 #ifndef LEADERBOARD_H
+#define LEADERBOARD_H
 
 #include <inttypes.h>
 #include <stdio.h>
