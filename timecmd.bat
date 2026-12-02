@@ -1,6 +1,11 @@
 @echo off
 @setlocal
 
+goto comment
+Entire file (apart from this comment) copied from here: https://stackoverflow.com/a/6209392
+Licensed under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)
+:comment
+
 set start=%time%
 
 :: Runs your command
