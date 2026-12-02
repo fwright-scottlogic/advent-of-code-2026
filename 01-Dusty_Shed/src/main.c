@@ -20,7 +20,7 @@ void getCountsFromInput(FILE* input, uint16_t* counter) {
       currentInt = 0;
       continue;
     }
-    currentInt = currentInt * 10 + (currentChar - '0');
+    currentInt = currentInt * 10 + ((char)currentChar - '0');
   }
 }
 
