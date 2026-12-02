@@ -1,6 +1,5 @@
 cmake_minimum_required(VERSION 3.10)
 project(FULMINATING_FARMLAND C)
-find_package(OpenMP REQUIRED)
 
 set(CMAKE_RUNTIME_OUTPUT_DIRECTORY $<1:${PROJECT_SOURCE_DIR}/bin>)
 
@@ -15,8 +14,3 @@ add_executable(first src/first.c src/shared.c)
 target_include_directories(first PRIVATE include)
 add_executable(second src/second.c src/shared.c)
 target_include_directories(second PRIVATE include)
-
-target_link_libraries(second
-    PRIVATE
-        OpenMP::OpenMP_C
-)
