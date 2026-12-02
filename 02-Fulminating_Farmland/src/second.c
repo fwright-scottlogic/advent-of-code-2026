@@ -4,73 +4,81 @@
 #include "shared.h"
 
 typedef struct counter_t {
-  int16_t r;
-  int16_t o;
-  int16_t y;  
-  int16_t g;  
-  int16_t b;  
-  int16_t v;
+  uint16_t r;
+  uint16_t o;
+  uint16_t y;  
+  uint16_t g;  
+  uint16_t b;  
+  uint16_t v;
 } counter_t;
 
-int16_t calc(counter_t counter) {
+counter_t editCounter(counter_t counter, char colour, int16_t addend) {
+  switch (colour) {
+      case 'r':
+        counter.r += addend;
+        break;
+      case 'o':
+        counter.o += addend;
+        break;
+      case 'y':
+        counter.y += addend;
+        break;
+      case 'g':
+        counter.g += addend;
+        break;
+      case 'b':
+        counter.b += addend;
+        break;
+      case 'v':
+        counter.v += addend;
+      default:
+        break;
+    }
+  return counter;
+}
+
+uint16_t calc(counter_t counter) {
   char waypoint = 'r';
-  int16_t distance = 0;
+  uint16_t distance = 0;
   while (true) {
-    const int16_t distanceR = counter.r != 0 ? calcDistance(waypoint, 'r') : 0;
-    const int16_t distanceO = counter.o != 0 ? calcDistance(waypoint, 'o') : 0;
-    const int16_t distanceY = counter.y != 0 ? calcDistance(waypoint, 'y') : 0;
-    const int16_t distanceG = counter.g != 0 ? calcDistance(waypoint, 'g') : 0;
-    const int16_t distanceB = counter.b != 0 ? calcDistance(waypoint, 'b') : 0;
-    const int16_t distanceV = counter.v != 0 ? calcDistance(waypoint, 'v') : 0;
-    int16_t distanceMax = 0;
-    if (distanceR > distanceMax) {
-      distanceMax = distanceR;
+    const counter_t distances = {
+      counter.r != 0 ? calcDistance(waypoint, 'r') : 0,
+      counter.o != 0 ? calcDistance(waypoint, 'o') : 0,
+      counter.y != 0 ? calcDistance(waypoint, 'y') : 0,
+      counter.g != 0 ? calcDistance(waypoint, 'g') : 0,
+      counter.b != 0 ? calcDistance(waypoint, 'b') : 0,
+      counter.v != 0 ? calcDistance(waypoint, 'v') : 0
+    };
+    uint16_t distanceMax = 0;
+    if (distances.r > distanceMax) {
+      distanceMax = distances.r;
       waypoint = 'r';
     }
-    if (distanceO > distanceMax) {
-      distanceMax = distanceO;
+    if (distances.o > distanceMax) {
+      distanceMax = distances.o;
       waypoint = 'o';
     }
-    if (distanceY > distanceMax) {
-      distanceMax = distanceY;
+    if (distances.y > distanceMax) {
+      distanceMax = distances.y;
       waypoint = 'y';
     }
-    if (distanceG > distanceMax) {
-      distanceMax = distanceG;
+    if (distances.g > distanceMax) {
+      distanceMax = distances.g;
       waypoint = 'g';
     }
-    if (distanceB > distanceMax) {
-      distanceMax = distanceB;
+    if (distances.b > distanceMax) {
+      distanceMax = distances.b;
       waypoint = 'b';
     }
-    if (distanceV > distanceMax) {
-      distanceMax = distanceV;
+    if (distances.v > distanceMax) {
+      distanceMax = distances.v;
       waypoint = 'v';
     }
     if (distanceMax == 0) {
       break;
     }
     distance += distanceMax;
-    switch (waypoint) {
-      case 'r':
-        counter.r--;
-        break;
-      case 'o':
-        counter.o--;
-        break;
-      case 'y':
-        counter.y--;
-        break;
-      case 'g':
-        counter.g--;
-        break;
-      case 'b':
-        counter.b--;
-        break;
-      default:
-        counter.v--;
-        break;
-    }
+    counter = editCounter(counter, waypoint, -1);
   }
   return distance;
 }
@@ -85,30 +93,10 @@ int main(void) {
   {
     int step;
     while ((step = getc(input)) != EOF) {
-      switch (step) {
-        case 'r':
-          counter.r++;
-          break;
-        case 'o':
-          counter.o++;
-          break;
-        case 'y':
-          counter.y++;
-          break;
-        case 'g':
-          counter.g++;
-          break;
-        case 'b':
-          counter.b++;
-          break;
-        case 'v':
-          counter.v++;
-        default:
-          break;
-      }
+      counter = editCounter(counter, (char)step, +1);
     }
   }
-  int16_t totalDistance = calc(counter);
+  uint16_t totalDistance = calc(counter);
   (void)fprintf(stdout, "Distance travelled by robot: %"PRId16"\n", totalDistance);
   (void)fclose(input);
   return 0;
