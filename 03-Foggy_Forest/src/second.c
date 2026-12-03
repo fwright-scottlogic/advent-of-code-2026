@@ -4,14 +4,12 @@
 
 #define LENGTH 141
 
-bool isTree(bool coords[LENGTH][LENGTH], uint8_t width, uint8_t height, int8_t x, int8_t y) {
-  if (x >= width
-    || x < 0
-    || y >= height
-    || y < 0) {
+bool isTree(bool coords[LENGTH][LENGTH], uint8_t width, uint8_t height, uint16_t row, uint16_t column) {
+  if (column >= width
+    || row >= height) {
       return false;
     }
-  return coords[y][x];
+  return coords[row][column];
 }
 
 int main(void) {
@@ -24,7 +22,7 @@ int main(void) {
   uint8_t row = 0, column = 0;
   bool coords[LENGTH][LENGTH];
   uint32_t squares = 0;
-  while ((c = getc(input)) != EOF) {
+  while ((c = getc(input))) {
     switch (c) {
       case '#':
         coords[row][column++] = true;
@@ -36,41 +34,31 @@ int main(void) {
         row++;
         column = 0;
         break;
+      case EOF:
+        row++;
+        goto break_loop;
       default:
         (void)fprintf(stderr, "Parse error: got %c\n", c);
         r = 1;
         goto early_return;
     }
   }
-  column++;
+break_loop:
   for (uint8_t r1 = 0; r1 < row; r1++) {
     for (uint8_t c1 = 0; c1 < column; c1++) {
       if (!coords[r1][c1]) {continue;}
-      uint8_t x = 0;
-      while (r1 + x < row && c1 + x < column) {
-        x++;
-        const uint8_t r2 = r1 + x;
-        const uint8_t c2 = c1 + x;
-        if (!coords[r2][c2]
-          || !coords[r2][c1]
-          || !coords[r1][c2]) {continue;}
-        squares++;
+      for (uint8_t r2 = 0; r2 <= r1; r2++) {
+        const uint8_t DELTA_ROW = r1 - r2;
+        for (uint8_t c2 = c1 + 1; c2 < column; c2++) {
+          if (!coords[r2][c2]) {continue;}
+          const uint8_t DELTA_COLUMN = c2 - c1;
+          if (isTree(coords, column, row, r1 + DELTA_COLUMN, c1 + DELTA_ROW) && isTree(coords, column, row, r2 + DELTA_COLUMN, c2 + DELTA_ROW)) {
+            squares++;
+          }
+        }
       }
-      // for (uint8_t r2 = r1 + 1; r2 < row; r2++) {
-      //   for (uint8_t c2 = c1 + 1; c2 < column; c2++) {
-      //     // //if (!coords[k][l]) {continue;}
-      //     // fprintf(stdout, "HEllo\n");
-      //     // const int8_t di = k - i;
-      //     // const uint8_t dj = l - j;
-      //     // if (!(isTree(coords, x, y, k + dj, l - di) && isTree(coords, x, y, i + dj, j - di))
-      //     // || !(isTree(coords, x, y, k + dj, l + di) && isTree(coords, x, y, i + dj, j + di))) {continue;}
-      //     // squares++;
-      //   }
-      // }
     }
   }
-
-
   (void)fprintf(stdout, "Number of squares: %"PRIu32"\n", squares);
 early_return:
   (void)fclose(input);
