@@ -18,3 +18,4 @@ else()
 endif()
 
 add_executable(first src/first.c)
+add_executable(second src/second.c)
