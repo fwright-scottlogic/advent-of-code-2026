@@ -17,4 +17,7 @@ else()
     add_compile_options(-O3 -Wall -Wextra -pedantic)
 endif()
 
-add_executable(first src/first.c)
+add_executable(first src/first.c src/process.c)
+target_include_directories(first PRIVATE include)
+add_executable(second src/second.c src/process.c)
+target_include_directories(second PRIVATE include)
