@@ -34,4 +34,11 @@ Timing should be run like this (also within each sub-repository):
 ```
 
 ### Benchmarks
-TBC
+Runs were timed using the above command. An average was taken over 100 runs.
+
+| Day | Part 1&mdash;Windows + MSVC | Part 2&mdash;Windows + MSVC | Part 1&mdash;WSL + GCC | Part 2&mdash;WSL + GCC |
+|:---:|:---------------------------:|:---------------------------:|:----------------------:|:----------------------:|
+|1*   | 759ms                       | 759ms                       | 8ms                    | 8ms                    |
+|2    | 867ms                       | 850ms                       | 8ms                    | 7ms                    |
+
+*Both parts for day 1 were packaged into the same executable. I might amend this at some point.
