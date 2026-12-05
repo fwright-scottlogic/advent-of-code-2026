@@ -11,12 +11,12 @@ Any `input` files from Advent of Code should be placed within the `bin/` directo
 
 ### Windows
 ```
-cmake . -B build
+cmake . -B build --preset msvc
 ```
 ```
 cmake --build ./build --config Release
 ```
-`--config Release` is included to prevent the compiler flag `/RTC` being added, which happens automatically unless `Release` is specified.
+`--preset msvc` is added to make overriding its defaults easier, and `--config Release` is included to prevent the compiler flag `/RTC` being added, which happens automatically unless `Release` is specified.
 
 ### Linux 
 ```

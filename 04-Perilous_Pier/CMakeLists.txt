@@ -7,7 +7,7 @@
 ]]
 
 cmake_minimum_required(VERSION 3.10)
-project(FOGGY_FOREST C)
+project(PERILOUS_PIER C)
 
 set(CMAKE_RUNTIME_OUTPUT_DIRECTORY $<1:${PROJECT_SOURCE_DIR}/bin>)
 
@@ -17,7 +17,7 @@ else()
     add_compile_options(-O3 -Wall -Wextra -pedantic)
 endif()
 
-add_executable(first src/first.c src/process.c)
-target_include_directories(first PRIVATE include)
-add_executable(second src/second.c src/process.c)
-target_include_directories(second PRIVATE include)
+add_executable(first04 src/first.c src/process.c)
+target_include_directories(first04 PRIVATE include)
+add_executable(second04 src/second.c src/process.c)
+target_include_directories(second04 PRIVATE include)

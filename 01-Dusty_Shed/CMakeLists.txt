@@ -17,5 +17,5 @@ else()
     add_compile_options(-O3 -Wall -Wextra -pedantic)
 endif()
 
-add_executable(main src/main.c src/leaderboard.c)
-target_include_directories(main PRIVATE include)
+add_executable(main01 src/main.c src/leaderboard.c)
+target_include_directories(main01 PRIVATE include)

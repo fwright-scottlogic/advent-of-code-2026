@@ -17,5 +17,5 @@ else()
     add_compile_options(-O3 -Wall -Wextra -pedantic)
 endif()
 
-add_executable(first src/first.c)
-add_executable(second src/second.c)
+add_executable(first03 src/first.c)
+add_executable(second03 src/second.c)
