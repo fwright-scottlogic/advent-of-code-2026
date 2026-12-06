@@ -14,7 +14,7 @@ set(CMAKE_RUNTIME_OUTPUT_DIRECTORY $<1:${PROJECT_SOURCE_DIR}/bin>)
 if (MSVC)
     add_compile_options(/O2 /W4)
 else()
-    add_compile_options(-O3 -Wall -Wextra -pedantic)
+    add_compile_options(-O3 -Wall -Wextra -pedantic -Wno-implicit-fallthrough)
 endif()
 
 add_executable(first06 src/first.c)
