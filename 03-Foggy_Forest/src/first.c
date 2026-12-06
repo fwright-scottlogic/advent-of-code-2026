@@ -9,7 +9,7 @@ uint32_t checkForSquares(bool coords[length][length], uint8_t x, uint8_t y) {
   uint32_t squares = 0;
   for (uint8_t i = 0; i <= y; i++) {
     for (uint8_t j = 0; j <= x; j++) {
-      if (y == i && x == j
+      if ((y == i && x == j)
       || y - i != x - j
       || !coords[i][j]
       || !coords[i][x]
