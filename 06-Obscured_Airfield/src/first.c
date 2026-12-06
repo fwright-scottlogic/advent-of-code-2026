@@ -114,12 +114,16 @@ int main(void) {
     nodes[i] = (node_t){i, 0, neighbourhood};
   }
 
-  while ((c = getc(f)) != EOF) {
+  bool run = true;
+  while (run) {
+    c = getc(f);
     switch (c) {
       case '-':
         primary = number;
         number = 0;
         break;
+      case EOF:
+        run = false;
       case '\n':
         processLights(nodes, primary, &number);
         primary = 0;
@@ -131,13 +135,13 @@ int main(void) {
         number = number * 10 + (char)c - '0';
     }
   }
+  fclose(f);
   uint32_t numLights = 1;
   for (; numLights < LENGTH; numLights++) {
     if (nodes[numLights].degree == 0) {
       break;
     }
   }
-  fclose(f);
   const uint16_t SIDE_LENGTH = (uint8_t)sqrt(numLights);
   const uint16_t CENTER = (SIDE_LENGTH + 1) / 2 - 1;
   uint64_t graph[GRAPH_WIDTH][GRAPH_WIDTH];
@@ -148,7 +152,7 @@ int main(void) {
   // work out top row
   graph[0][0] = corner;
   while (true) {
-    next = findLeastNeighbour(nodes, next, 0, 0);
+    next = findLeastNeighbour(nodes, next, column >= 2 ? graph[row][column - 2] : 0, 0);
     graph[row][column++] = next;
     if (column == SIDE_LENGTH) {
       column = 0;
@@ -160,9 +164,7 @@ int main(void) {
   // work out subsequent rows
   while (true) {
     if (column == 0) {
-      next = row == 0
-        ? findCorner(nodes)
-        : findLeastNeighbour(
+      next = findLeastNeighbour(
           nodes,
           graph[row - 1][0],
           row >= 1 ? graph[row - 1][1] : 0,
@@ -173,9 +175,11 @@ int main(void) {
       nodes,
       next,
       graph[row - 1][column],
-      row >= 1 ? graph[row - 1][column - 1] : 0);
-    graph[row][column++] = next;
-    if (next == 0) {
+      graph[row - 1][column - 1]
+    );
+    graph[row][column] = next;
+
+    if (column++ == CENTER && row == CENTER) {
       break;
     }
     
