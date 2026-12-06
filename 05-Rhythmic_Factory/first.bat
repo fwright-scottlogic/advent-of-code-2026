@@ -1,4 +1,4 @@
 @echo off
 
-:: Run .\bin\main.exe
+:: Run .\bin\first05.exe
 .\bin\first05.exe

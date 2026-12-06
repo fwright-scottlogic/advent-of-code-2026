@@ -1,4 +1,4 @@
 @echo off
 
-:: Run .\bin\first.exe
+:: Run .\bin\first02.exe
 .\bin\second02.exe
