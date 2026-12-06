@@ -99,21 +99,15 @@ uint64_t findNextNeighbour(node_t *nodes, uint64_t operand, uint64_t include, ui
   return 0;
 }
 
-int main(void) {
+int parse(node_t *nodes) {
   FILE* f = fopen("bin/input", "r");
   if (f == NULL) {
     (void)fprintf(stderr, "Could not find file 'input' in binary directory.\n");
     return 1;
-  }
+  }  
   int c;
   uint64_t primary = 0;
   uint64_t number = 0;
-  node_t nodes[LENGTH];
-  for (uint16_t i = 1; i < LENGTH; i++) {
-    uint64_t neighbourhood[4];
-    nodes[i] = (node_t){i, 0, neighbourhood};
-  }
-
   bool run = true;
   while (run) {
     c = getc(f);
@@ -135,7 +129,19 @@ int main(void) {
         number = number * 10 + (char)c - '0';
     }
   }
-  fclose(f);
+  (void)fclose(f);
+  return 0;
+}
+
+int main(void) {
+  node_t nodes[LENGTH];
+  for (uint16_t i = 1; i < LENGTH; i++) {
+    uint64_t neighbourhood[4];
+    nodes[i] = (node_t){i, 0, neighbourhood};
+  }
+  if (parse(nodes)) {
+    return 1;
+  }  
   uint32_t numLights = 1;
   for (; numLights < LENGTH; numLights++) {
     if (nodes[numLights].degree == 0) {
@@ -145,25 +151,17 @@ int main(void) {
   const uint16_t SIDE_LENGTH = (uint8_t)sqrt(numLights);
   const uint16_t CENTER = (SIDE_LENGTH + 1) / 2 - 1;
   uint64_t graph[GRAPH_WIDTH][GRAPH_WIDTH];
-  uint16_t row = 0, column = 1;
+  uint16_t row = 0, column = 0;
   const uint64_t corner = findCorner(nodes);
   uint64_t next = corner;
 
-  // work out top row
-  graph[0][0] = corner;
-  while (true) {
-    next = findLeastNeighbour(nodes, next, column >= 2 ? graph[row][column - 2] : 0, 0);
-    graph[row][column++] = next;
-    if (column == SIDE_LENGTH) {
-      column = 0;
-      row++;
-      break;
-    }
-  }
-
-  // work out subsequent rows
   while (true) {
     if (column == 0) {
+      if (row == 0) {
+        next = findCorner(nodes);
+        graph[row][column++] = next;
+        continue;
+      }
       next = findLeastNeighbour(
           nodes,
           graph[row - 1][0],
@@ -171,12 +169,9 @@ int main(void) {
           row >= 2 ? graph[row - 2][0] : 0);
       graph[row][column++] = next;
     }
-    next = findNextNeighbour(
-      nodes,
-      next,
-      graph[row - 1][column],
-      graph[row - 1][column - 1]
-    );
+    next = row >= 1
+      ? findNextNeighbour(nodes, next, graph[row - 1][column], graph[row - 1][column - 1])
+      : findLeastNeighbour(nodes, next, column >= 2 ? graph[row][column - 2] : 0, 0);
     graph[row][column] = next;
 
     if (column++ == CENTER && row == CENTER) {
