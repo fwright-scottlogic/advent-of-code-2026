@@ -17,11 +17,16 @@ else()
     add_compile_options(-O3 -Wall -Wextra -pedantic -Wno-implicit-fallthrough)
 endif()
 
-add_executable(first06 src/first.c)
+add_executable(first06 src/first.c src/shared.c)
 target_include_directories(first06 PRIVATE include)
+add_executable(second06 src/second.c src/shared.c)
+target_include_directories(second06 PRIVATE include)
 find_library(MATH_LIBRARY m)
 if(MATH_LIBRARY)
     target_link_libraries(first06
+        PRIVATE
+            m #[[ math.h ]])
+    target_link_libraries(second06
         PRIVATE
             m #[[ math.h ]])
 endif()
