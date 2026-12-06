@@ -19,3 +19,9 @@ endif()
 
 add_executable(first06 src/first.c)
 target_include_directories(first06 PRIVATE include)
+find_library(MATH_LIBRARY m)
+if(MATH_LIBRARY)
+    target_link_libraries(first06
+        PRIVATE
+            m #[[ math.h ]])
+endif()
