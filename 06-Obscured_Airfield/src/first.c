@@ -9,10 +9,6 @@
 typedef struct node_t {
   uint64_t value;
   uint8_t degree;
-  /*
-    The below causes a "differs in levels of indirection" warning
-    in MSVC (no. C4047). Ignore it.
-  */
   uint64_t neighbourhood[4];
 } node_t;
 
@@ -136,8 +132,7 @@ int parse(node_t *nodes) {
 int main(void) {
   node_t nodes[LENGTH];
   for (uint16_t i = 1; i < LENGTH; i++) {
-    uint64_t neighbourhood[4];
-    nodes[i] = (node_t){i, 0, neighbourhood};
+    nodes[i] = (node_t){i, 0, {0, 0, 0, 0}};
   }
   if (parse(nodes)) {
     return 1;
