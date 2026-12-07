@@ -19,4 +19,5 @@ endif()
 
 add_executable(first07 src/first.c src/dependencies.c src/positions.c)
 target_include_directories(first07 PRIVATE include)
-
+add_executable(second07 src/second.c src/dependencies.c src/positions.c)
+target_include_directories(second07 PRIVATE include)

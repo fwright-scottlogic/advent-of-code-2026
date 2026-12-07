@@ -6,7 +6,6 @@
 
 #define LENGTH 309000000
 #define SHOVEL 217323975
-#define X (('X') - ('A'))
 
 typedef enum state_t {
   PARSING_DEPENDENT,
