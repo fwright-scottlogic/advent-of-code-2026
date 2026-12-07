@@ -17,7 +17,7 @@ position_t resolvePosition(dependency_t *dependencies, uint32_t dependency) {
     }
     dependencies[dependency].info[i].visited = true;
     const position_t POSITION = INFO.position;
-    position_t RECURSIVE_POSITION1, RECURSIVE_POSITION2, DIFFERENCE;
+    position_t RECURSIVE_POSITION1, RECURSIVE_POSITION2;
     position_t result = {0, 0};
     switch (INFO.dependence) {
       case KNOWN:
@@ -31,11 +31,15 @@ position_t resolvePosition(dependency_t *dependencies, uint32_t dependency) {
         RECURSIVE_POSITION2 = resolvePosition(dependencies, INFO.dependency2);
         result = avgPositions(RECURSIVE_POSITION1, RECURSIVE_POSITION2);
         break;
-      case SEQUENCE:
+      case UP_SEQUENCE:
         RECURSIVE_POSITION1 = resolvePosition(dependencies, INFO.dependency1);
         RECURSIVE_POSITION2 = resolvePosition(dependencies, INFO.dependency2);
-        DIFFERENCE = subtractPositions(RECURSIVE_POSITION1, RECURSIVE_POSITION2);
-        result = addPositions(RECURSIVE_POSITION1, DIFFERENCE);
+        result = subtractPositions((position_t){2 * RECURSIVE_POSITION1.x, 2 * RECURSIVE_POSITION1.y}, RECURSIVE_POSITION2);
+        break;
+      case DOWN_SEQUENCE:
+        RECURSIVE_POSITION1 = resolvePosition(dependencies, INFO.dependency1);
+        RECURSIVE_POSITION2 = resolvePosition(dependencies, INFO.dependency2);
+        result = subtractPositions(RECURSIVE_POSITION2,(position_t){2 * RECURSIVE_POSITION1.x, 2 * RECURSIVE_POSITION1.y});
         break;
       default:
         break;

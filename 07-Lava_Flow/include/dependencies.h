@@ -12,7 +12,8 @@ typedef enum dependence_t {
   KNOWN,
   RELATIVE,
   BETWEEN,
-  SEQUENCE
+  UP_SEQUENCE,
+  DOWN_SEQUENCE
 } dependence_t;
 
 typedef struct info_t {
