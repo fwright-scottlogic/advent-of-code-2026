@@ -4,7 +4,6 @@
 #include "dependencies.h"
 #include "positions.h"
 
-#define LENGTH 309000000
 #define SHOVEL 217323975
 
 typedef enum state_t {
@@ -18,6 +17,7 @@ typedef enum state_t {
 
 int main(void) {
   dependency_t *dependencies = malloc(LENGTH * sizeof(dependency_t));
+  initializeDependencies(dependencies);
 
   FILE* f = fopen("bin/input", "r");
   if (f == NULL) {
@@ -38,9 +38,9 @@ int main(void) {
       if (state == PARSING_YPOSITION) {
         y = sign * number;
       }
-      setDependency(dependencies,
+      appendInfo(dependencies,
         dependent,
-        (dependency_t){dependence, (position_t){x, y}, dependency1, dependency2});
+        (info_t){dependence, (position_t){x, y}, dependency1, dependency2});
       number = 0;
       dependent = 0;
       dependence = UNKNOWN;
@@ -146,7 +146,6 @@ int main(void) {
     }
   }
   (void)fclose(f);
-
   const position_t SHOVEL_POSITION = resolvePosition(dependencies, SHOVEL);
   fprintf(stdout, "Shovel is at (%"PRId64",%"PRId64")\n", SHOVEL_POSITION.x, SHOVEL_POSITION.y);
   free(dependencies);

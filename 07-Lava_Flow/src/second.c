@@ -1,11 +1,11 @@
 #include <inttypes.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include "constants.h"
 #include "dependencies.h"
 #include "positions.h"
 
-#define LENGTH 309000000
-#define X (('X') - ('A'))
+#define X 23
 
 typedef enum state_t {
   PARSING_DEPENDENT,
@@ -18,6 +18,7 @@ typedef enum state_t {
 
 int main(void) {
   dependency_t *dependencies = malloc(LENGTH * sizeof(dependency_t));
+  initializeDependencies(dependencies);
 
   FILE* f = fopen("bin/input", "r");
   if (f == NULL) {
@@ -38,17 +39,23 @@ int main(void) {
       if (state == PARSING_YPOSITION) {
         y = sign * number;
       }
-      setDependency(dependencies,
+      appendInfo(dependencies,
         dependent,
-        (dependency_t){dependence, (position_t){x, y}, dependency1, dependency2});
+        (info_t){dependence, (position_t){x, y}, dependency1, dependency2});
       switch (dependence) {
         case RELATIVE:
+          appendInfo(dependencies,
+            dependency1,
+            (info_t){dependence, (position_t){-x, -y}, dependent, 0});
+            break;
         case BETWEEN:
-          // need to add reverse directions.
-        case KNOWN:
-          setDependency(dependencies,
-            dependent,
-            (dependency_t){dependence, (position_t){x, y}, dependency1, dependency2});
+          appendInfo(dependencies,
+            dependency1,
+            (info_t){SEQUENCE, (position_t){0, 0}, dependent, dependency2});
+          appendInfo(dependencies,
+            dependency2,
+            (info_t){SEQUENCE, (position_t){0, 0}, dependency1, dependent});
+          break;
         default:
           break;
       }
@@ -157,7 +164,6 @@ int main(void) {
     }
   }
   (void)fclose(f);
-
   const position_t X_POSITION = resolvePosition(dependencies, X);
   fprintf(stdout, "X is at (%"PRId64",%"PRId64")\n", X_POSITION.x, X_POSITION.y);
   free(dependencies);
