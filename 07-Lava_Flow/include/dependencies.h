@@ -20,12 +20,12 @@ typedef struct info_t {
   position_t position;
   uint32_t dependency1;
   uint32_t dependency2;
+  bool visited;
 } info_t;
 
 typedef struct dependency_t {
   info_t info[5];
   uint8_t index;
-  bool visited;
 } dependency_t;
 
 dependency_t getDependency(dependency_t *dependencies, uint32_t index);

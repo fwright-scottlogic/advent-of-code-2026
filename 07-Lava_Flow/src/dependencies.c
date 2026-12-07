@@ -10,12 +10,12 @@ void appendInfo(dependency_t *dependencies, uint32_t index, info_t info) {
 
 position_t resolvePosition(dependency_t *dependencies, uint32_t dependency) {
   const dependency_t DEPENDENCY = getDependency(dependencies, dependency);
-  if (DEPENDENCY.visited) {
-    return (position_t){0,0};
-  }
-  dependencies[dependency].visited = true;
   for (uint8_t i = 0; i < DEPENDENCY.index; i++) {
     const info_t INFO = DEPENDENCY.info[i];
+    if (INFO.visited) {
+      continue;
+    }
+    dependencies[dependency].info[i].visited = true;
     const position_t POSITION = INFO.position;
     position_t RECURSIVE_POSITION1, RECURSIVE_POSITION2, DIFFERENCE;
     position_t result = {0, 0};
@@ -49,9 +49,9 @@ position_t resolvePosition(dependency_t *dependencies, uint32_t dependency) {
 
 void initializeDependencies(dependency_t *dependencies) {
   int32_t i;
-  static info_t EMPTY = {UNKNOWN, {0, 0}, 0, 0};
+  static info_t EMPTY = {UNKNOWN, {0, 0}, 0, 0, false};
   #pragma omp parallel for num_threads(14)
   for (i = 0; i < LENGTH; i++) {
-    dependencies[i] = (dependency_t){{EMPTY, EMPTY, EMPTY, EMPTY, EMPTY}, 0, false};
+    dependencies[i] = (dependency_t){{EMPTY, EMPTY, EMPTY, EMPTY, EMPTY}, 0};
   }
 }

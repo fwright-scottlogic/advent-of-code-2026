@@ -54,7 +54,7 @@ int main(void) {
             (info_t){SEQUENCE, (position_t){0, 0}, dependent, dependency2});
           appendInfo(dependencies,
             dependency2,
-            (info_t){SEQUENCE, (position_t){0, 0}, dependency1, dependent});
+            (info_t){SEQUENCE, (position_t){0, 0}, dependent, dependency1});
           break;
         default:
           break;
