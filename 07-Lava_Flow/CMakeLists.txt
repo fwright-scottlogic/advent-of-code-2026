@@ -17,7 +17,6 @@ else()
     add_compile_options(-O3 -Wall -Wextra -pedantic -Wno-implicit-fallthrough)
 endif()
 
-add_executable(first07 src/first.c src/shared.c)
+add_executable(first07 src/first.c src/dependencies.c src/positions.c)
 target_include_directories(first07 PRIVATE include)
-add_executable(second07 src/second.c src/shared.c)
-target_include_directories(second07 PRIVATE include)
+
