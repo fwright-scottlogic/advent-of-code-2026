@@ -19,5 +19,6 @@ typedef struct dependency_t {
 
 dependency_t getDependency(dependency_t *dependencies, uint32_t index);
 void setDependency(dependency_t *dependencies, uint32_t index, dependency_t dependency);
+position_t resolvePosition(dependency_t *dependencies, uint32_t dependency);
 
 #endif
