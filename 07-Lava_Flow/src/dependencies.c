@@ -31,15 +31,16 @@ position_t resolvePosition(dependency_t *dependencies, uint32_t dependency) {
         RECURSIVE_POSITION2 = resolvePosition(dependencies, INFO.dependency2);
         result = avgPositions(RECURSIVE_POSITION1, RECURSIVE_POSITION2);
         break;
-      case UP_SEQUENCE:
+      case SEQUENCE:
         RECURSIVE_POSITION1 = resolvePosition(dependencies, INFO.dependency1);
+        if (RECURSIVE_POSITION1.x == 0 && RECURSIVE_POSITION1.y == 0) {
+          return (position_t){0,0};
+        }
         RECURSIVE_POSITION2 = resolvePosition(dependencies, INFO.dependency2);
+        if (RECURSIVE_POSITION2.x == 0 && RECURSIVE_POSITION2.y == 0) {
+          return (position_t){0,0};
+        }
         result = subtractPositions((position_t){2 * RECURSIVE_POSITION1.x, 2 * RECURSIVE_POSITION1.y}, RECURSIVE_POSITION2);
-        break;
-      case DOWN_SEQUENCE:
-        RECURSIVE_POSITION1 = resolvePosition(dependencies, INFO.dependency1);
-        RECURSIVE_POSITION2 = resolvePosition(dependencies, INFO.dependency2);
-        result = subtractPositions(RECURSIVE_POSITION2,(position_t){2 * RECURSIVE_POSITION1.x, 2 * RECURSIVE_POSITION1.y});
         break;
       default:
         break;
